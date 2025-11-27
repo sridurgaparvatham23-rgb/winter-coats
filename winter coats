@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WinterWear — Cozy Winter Clothing Store</title>
+  <meta name="description" content="WinterWear — stylish, warm winter clothing. Simple single-file demo store (HTML/CSS/JS)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-2: #38bdf8;
+      --glass: rgba(255,255,255,0.04);
+      --radius: 14px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,#071025 0%, #07121a 55%, #0b1724 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+    }
+
+    /* Container */
+    .wrap{max-width:1200px;margin:0 auto}
+
+    /* Header */
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;
+    }
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{
+      width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800;color:#02203a
+    }
+    .logo h1{margin:0;font-size:18px}
+    .nav{display:flex;gap:12px;align-items:center}
+    .nav button{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center;margin-bottom:28px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:18px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .hero h2{margin:0 0 8px 0;font-size:26px}
+    .hero p{margin:0 0 14px;color:var(--muted)}
+    .cta-row{display:flex;gap:12px}
+    .btn{background:var(--accent);border:none;color:#02203a;padding:12px 16px;border-radius:12px;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Filter & search */
+    .controls{display:flex;gap:10px;align-items:center;margin:18px 0 12px}
+    .search{flex:1;display:flex;gap:8px}
+    .search input{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    .select{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--muted)}
+
+    /* Product grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+    .card{background:var(--card);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:12px}
+    .card img{width:100%;height:200px;object-fit:cover;border-radius:10px}
+    .meta{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:700}
+    .tag{background:var(--glass);padding:6px 8px;border-radius:8px;color:var(--muted);font-size:12px}
+    .card .desc{color:var(--muted);font-size:14px}
+    .card .actions{display:flex;gap:8px}
+    .add{flex:1;padding:10px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#02203a;font-weight:700;cursor:pointer}
+    .fav{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--muted);cursor:pointer}
+
+    /* Cart panel */
+    .cart-btn{position:relative}
+    .cart-count{position:absolute;right:-8px;top:-8px;background:#ff7b72;color:#221;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:12px}
+    .cart-panel{position:fixed;right:20px;bottom:20px;width:360px;max-height:70vh;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:16px;padding:12px;box-shadow:0 20px 60px rgba(2,6,23,0.6);overflow:auto}
+    .cart-panel h3{margin:0 0 8px 0}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px}
+    .cart-item img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+    .qty{display:flex;gap:8px;align-items:center}
+    .qty button{padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted)}
+
+    /* Footer */
+    footer{margin-top:28px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .hero-card{order:2}
+    }
+
+    /* Small utilities */
+    .muted{color:var(--muted)}
+    a{color:inherit;text-decoration:none}
+
+    /* Product modal */
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.open{display:flex}
+    .modal .panel{background:var(--card);border-radius:12px;padding:18px;max-width:920px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .modal img{width:100%;height:420px;object-fit:cover;border-radius:10px}
+    .modal .panel h3{margin:0}
+    .modal .meta{align-items:flex-start}
+
+    /* Tiny form */
+    .form-row{display:flex;gap:8px}
+    .form-row input,.form-row textarea{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="mark">WW</div>
+        <div>
+          <h1>WinterWear</h1>
+          <div class="muted" style="font-size:12px">Cozy & sustainable winter clothing</div>
+        </div>
+      </div>
+      <div class="nav">
+        <div class="muted" style="font-size:13px">Free shipping over €70</div>
+        <button class="nav-link">Collections</button>
+        <button class="nav-link">About</button>
+        <button id="cartToggle" class="cart-btn" aria-label="Open cart">Cart <span id="cartCount" class="cart-count" aria-live="polite">0</span></button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Wrap up warm this winter</h2>
+        <p>Thoughtfully designed coats, knitwear and accessories — ethically sourced, built to last. Browse our curated selection and find your new winter staple.</p>
+        <div class="cta-row">
+          <button class="btn" id="shopAll">Shop all</button>
+          <button class="btn ghost" id="learn">Sustainability</button>
+        </div>
+
+        <div style="margin-top:14px">
+          <strong>Popular:</strong>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <span class="tag">Puffer coats</span>
+            <span class="tag">Wool sweaters</span>
+            <span class="tag">Beanies</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card" style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          <div class="muted" style="font-size:13px">Limited time</div>
+          <h3 style="margin:6px 0 0 0">Winter launch sale — 20% off selected items</h3>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop" alt="Cozy sweater" style="width:92px;height:92px;object-fit:cover;border-radius:10px">
+          <div>
+            <div class="muted">From €45</div>
+            <div style="font-weight:700">Cashmere blend sweater</div>
+            <div style="margin-top:8px">
+              <button class="btn">Quick shop</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="controls">
+      <div class="search">
+        <input id="searchInput" placeholder="Search products, e.g. puffer jacket, beanie" aria-label="Search products">
+        <button class="btn ghost" id="clearSearch">Clear</button>
+      </div>
+      <select id="sortSelect" class="select" aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+      </select>
+      <select id="filterSelect" class="select" aria-label="Filter by category">
+        <option value="all">All categories</option>
+        <option value="coats">Coats</option>
+        <option value="knitwear">Knitwear</option>
+        <option value="accessories">Accessories</option>
+      </select>
+    </div>
+
+    <main>
+      <div id="productGrid" class="grid" aria-live="polite">
+        <!-- Products inserted by JS -->
+      </div>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> WinterWear</div>
+      <div class="muted">Built with ❤️ — demo single-file store</div>
+    </footer>
+  </div>
+
+  <!-- Cart panel (hidden until opened) -->
+  <div id="cartPanel" class="cart-panel" style="display:none" role="dialog" aria-label="Shopping cart">
+    <h3>Your cart</h3>
+    <div id="cartItems"></div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <div class="muted">Subtotal</div>
+      <div id="cartSubtotal" style="font-weight:800">€0.00</div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button id="checkoutBtn" class="btn" style="flex:1">Checkout</button>
+      <button id="closeCart" class="btn ghost">Close</button>
+    </div>
+  </div>
+
+  <!-- Product modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="panel" role="document">
+      <div>
+        <img id="modalImg" src="" alt="">
+      </div>
+      <div>
+        <h3 id="modalTitle"></h3>
+        <div class="muted" id="modalTag"></div>
+        <div style="margin:12px 0" id="modalDesc"></div>
+        <div style="font-weight:800;font-size:18px" id="modalPrice"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+          <select id="modalSize" class="select" aria-label="Size">
+            <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+          </select>
+          <button id="modalAdd" class="add">Add to cart</button>
+        </div>
+        <div style="margin-top:16px" class="muted">100% secure — demo checkout</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout modal (simple) -->
+  <div id="checkoutModal" class="modal" aria-hidden="true">
+    <div class="panel">
+      <div style="grid-column:1/3">
+        <h3>Checkout</h3>
+        <div class="muted">This demo doesn't process payments. Fill the details to simulate an order.</div>
+      </div>
+      <div>
+        <div style="margin-top:10px">
+          <label class="muted">Full name</label>
+          <input id="fullname" placeholder="Jane Doe">
+        </div>
+        <div style="margin-top:10px">
+          <label class="muted">Email</label>
+          <input id="email" placeholder="you@example.com">
+        </div>
+        <div style="margin-top:10px">
+          <label class="muted">Address</label>
+          <input id="address" placeholder="Street, City, Postcode">
+        </div>
+        <div style="margin-top:10px">
+          <label class="muted">Notes</label>
+          <textarea id="notes" rows="3" placeholder="Add delivery notes"></textarea>
+        </div>
+      </div>
+      <div>
+        <div class="muted">Order summary</div>
+        <div id="checkoutSummary" style="margin-top:8px"></div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button id="placeOrder" class="btn">Place order</button>
+          <button id="cancelCheckout" class="btn ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple product dataset. Replace images and data with your own.
+    const products = [
+      {id:1,title:'Puffer Parka',price:159,tag:'Coats',desc:'Windproof puffer parka with recycled insulation.',img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1000&auto=format&fit=crop'},
+      {id:2,title:'Cable Knit Sweater',price:79,tag:'Knitwear',desc:'Thick cable knit in a soft wool blend.',img:'https://images.unsplash.com/photo-1602810317549-7a4a0b71b8ef?q=80&w=1000&auto=format&fit=crop'},
+      {id:3,title:'Wool Overcoat',price:249,tag:'Coats',desc:'Timeless tailored overcoat, mid-length.',img:'https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&w=1000&auto=format&fit=crop'},
+      {id:4,title:'Chunky Scarf',price:29,tag:'Accessories',desc:'Hand-finished chunky knit scarf.',img:'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?q=80&w=1000&auto=format&fit=crop'},
+      {id:5,title:'Rib Beanie',price:19,tag:'Accessories',desc:'Stretchy ribbed beanie with fold.',img:'https://images.unsplash.com/photo-1542060748-8f9c6b5bb32d?q=80&w=1000&auto=format&fit=crop'},
+      {id:6,title:'Fleece Lined Gloves',price:25,tag:'Accessories',desc:'Warm gloves with soft fleece lining.',img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1000&auto=format&fit=crop'},
+      {id:7,title:'Quilted Vest',price:85,tag:'Knitwear',desc:'Layering vest with lightweight insulation.',img:'https://images.unsplash.com/photo-1530845644625-8f7b9f9a7c9d?q=80&w=1000&auto=format&fit=crop'},
+      {id:8,title:'Parkland Anorak',price:129,tag:'Coats',desc:'Water-resistant anorak with storm hood.',img:'https://images.unsplash.com/photo-1489395081095-4b4f8d6f4f08?q=80&w=1000&auto=format&fit=crop'}
+    ];
+
+    // Utilities
+    const q = sel => document.querySelector(sel);
+    const qa = sel => Array.from(document.querySelectorAll(sel));
+
+    // State
+    let state = {
+      cart: JSON.parse(localStorage.getItem('ww_cart')||'{}'),
+      query:'', sort:'featured', filter:'all'
+    };
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts();
+    updateCartCount();
+
+    // Event bindings
+    q('#searchInput').addEventListener('input', e=>{state.query=e.target.value; renderProducts()});
+    q('#clearSearch').addEventListener('click', ()=>{q('#searchInput').value=''; state.query=''; renderProducts()});
+    q('#sortSelect').addEventListener('change', e=>{state.sort=e.target.value; renderProducts()});
+    q('#filterSelect').addEventListener('change', e=>{state.filter=e.target.value; renderProducts()});
+    q('#cartToggle').addEventListener('click', ()=>toggleCart(true));
+    q('#closeCart').addEventListener('click', ()=>toggleCart(false));
+    q('#shopAll').addEventListener('click', ()=>{q('#searchInput').value=''; state.query=''; state.filter='all'; q('#filterSelect').value='all'; renderProducts(); window.scrollTo({top:document.querySelector('main').offsetTop,behavior:'smooth'})});
+
+    // Render functions
+    function renderProducts(){
+      const grid = q('#productGrid');
+      grid.innerHTML='';
+      let list = products.slice();
+
+      // Filter
+      if(state.filter!=='all') list = list.filter(p=>p.tag.toLowerCase()===state.filter.toLowerCase());
+      // Search
+      if(state.query) list = list.filter(p=> (p.title+p.desc+p.tag).toLowerCase().includes(state.query.toLowerCase()));
+      // Sort
+      if(state.sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+      if(state.sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+
+      if(list.length===0){
+        grid.innerHTML='<div class="muted">No products matched your search.</div>';
+        return;
+      }
+
+      list.forEach(p=>{
+        const el = document.createElement('div'); el.className='card';
+        el.innerHTML = `
+          <img loading="lazy" src="${p.img}" alt="${p.title}">
+          <div>
+            <div class="meta">
+              <div style="font-weight:700">${p.title}</div>
+              <div class="price">€${p.price.toFixed(2)}</div>
+            </div>
+            <div class="desc">${p.desc}</div>
+            <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+              <div class="tag">${p.tag}</div>
+              <div class="actions">
+                <button class="fav" aria-label="Quick view">View</button>
+                <button class="add">Add</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Bind buttons
+        el.querySelector('.add').addEventListener('click', ()=>addToCart(p.id));
+        el.querySelector('.fav').addEventListener('click', ()=>openModal(p.id));
+
+        grid.appendChild(el);
+      })
+    }
+
+    // Cart helpers
+    function addToCart(id, qty=1){
+      const key = id.toString();
+      state.cart[key] = state.cart[key] || {id,qty:0};
+      state.cart[key].qty += qty;
+      persistCart();
+      updateCartCount();
+      // show lightweight toast (accessible)
+      announce(`${products.find(p=>p.id===id).title} added to cart.`);
+    }
+
+    function persistCart(){
+      localStorage.setItem('ww_cart', JSON.stringify(state.cart));
+      renderCart();
+    }
+
+    function updateCartCount(){
+      const total = Object.values(state.cart).reduce((s,i)=>s+i.qty,0);
+      q('#cartCount').textContent = total;
+    }
+
+    function renderCart(){
+      const container = q('#cartItems');
+      container.innerHTML = '';
+      const items = Object.values(state.cart);
+      if(items.length===0){
+        container.innerHTML = '<div class="muted">Your cart is empty.</div>';
+        q('#cartSubtotal').textContent = '€0.00';
+        return;
+      }
+      let subtotal = 0;
+      items.forEach(ci=>{
+        const p = products.find(x=>x.id===ci.id);
+        const row = document.createElement('div'); row.className='cart-item';
+        row.innerHTML = `
+          <img src="${p.img}" alt="${p.title}">
+          <div style="flex:1">
+            <div style="font-weight:700">${p.title}</div>
+            <div class="muted">€${p.price.toFixed(2)}</div>
+          </div>
+          <div class="qty">
+            <button class="dec">-</button>
+            <div style="min-width:22px;text-align:center">${ci.qty}</div>
+            <button class="inc">+</button>
+            <button class="rem" style="margin-left:8px;border:none;background:transparent;color:var(--muted)">✕</button>
+          </div>
+        `;
+        row.querySelector('.inc').addEventListener('click', ()=>{ci.qty+=1; persistCart(); updateCartCount();});
+        row.querySelector('.dec').addEventListener('click', ()=>{ci.qty=Math.max(0,ci.qty-1); if(ci.qty===0) delete state.cart[ci.id]; persistCart(); updateCartCount();});
+        row.querySelector('.rem').addEventListener('click', ()=>{delete state.cart[ci.id]; persistCart(); updateCartCount();});
+        container.appendChild(row);
+        subtotal += p.price * ci.qty;
+      });
+      q('#cartSubtotal').textContent = `€${subtotal.toFixed(2)}`;
+      // also prepare checkout summary
+      q('#checkoutSummary').innerHTML = items.map(ci=>{
+        const p = products.find(x=>x.id===ci.id);
+        return `<div style="display:flex;justify-content:space-between"><div>${p.title} × ${ci.qty}</div><div>€${(p.price*ci.qty).toFixed(2)}</div></div>`
+      }).join('');
+    }
+
+    function toggleCart(open=true){
+      const panel = q('#cartPanel');
+      panel.style.display = open? 'block' : 'none';
+      if(open) renderCart();
+    }
+
+    // Modal product view
+    function openModal(id){
+      const p = products.find(x=>x.id===id);
+      q('#modalImg').src = p.img;
+      q('#modalTitle').textContent = p.title;
+      q('#modalTag').textContent = p.tag;
+      q('#modalDesc').textContent = p.desc;
+      q('#modalPrice').textContent = `€${p.price.toFixed(2)}`;
+      q('#modal').classList.add('open'); q('#modal').setAttribute('aria-hidden','false');
+
+      q('#modalAdd').onclick = ()=>{ addToCart(p.id); closeModal(); }
+      q('#modal').onclick = (e)=>{ if(e.target===q('#modal')) closeModal(); }
+    }
+    function closeModal(){ q('#modal').classList.remove('open'); q('#modal').setAttribute('aria-hidden','true'); }
+
+    // Checkout flow
+    q('#checkoutBtn').addEventListener('click', ()=>{
+      if(Object.keys(state.cart).length===0){ alert('Your cart is empty'); return; }
+      q('#checkoutModal').classList.add('open'); q('#checkoutModal').setAttribute('aria-hidden','false');
+    });
+    q('#cancelCheckout').addEventListener('click', ()=>{ q('#checkoutModal').classList.remove('open'); q('#checkoutModal').setAttribute('aria-hidden','true'); });
+    q('#placeOrder').addEventListener('click', ()=>{
+      const name = q('#fullname').value.trim();
+      const email = q('#email').value.trim();
+      const address = q('#address').value.trim();
+      if(!name || !email || !address){ alert('Please fill name, email and address'); return; }
+      // simulate
+      const orderId = 'WW-'+Math.random().toString(36).slice(2,9).toUpperCase();
+      alert(`Thanks, ${name}! Order ${orderId} placed (demo).`);
+      state.cart = {}; persistCart(); updateCartCount(); q('#checkoutModal').classList.remove('open');
+      toggleCart(false);
+    });
+
+    // Simple accessible live announce
+    function announce(text){
+      let live = q('#_sr') || (()=>{const d=document.createElement('div');d.id='_sr';d.setAttribute('aria-live','polite');d.setAttribute('style','position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden');document.body.appendChild(d);return d;})();
+      live.textContent = text;
+    }
+
+    // Small accessibility: close modal with escape
+    window.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal(); q('#checkoutModal').classList.remove('open'); toggleCart(false); } });
+
+    // On load, render cart
+    renderCart();
+
+    // useful dev: expose state to window for tinkering
+    window.WW = {state, products, addToCart, renderProducts};
+
+  </script>
+</body>
+</html>
